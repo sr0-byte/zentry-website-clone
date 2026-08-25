@@ -1,20 +1,79 @@
-# zentry-website-clone
-Zentry Website Clone – A modern front‑end project built with React, Tailwind CSS, and GSAP. Features include a responsive UI, smooth animations, and clean component‑based architecture. Built as a practice clone to explore advanced UI/UX and animation workflows.
 
-# React + Vite
+# Zentry Website Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern front‑end project built with **React**, **Tailwind CSS**, and **GSAP animations** to replicate the sleek design and interactive experience of the Zentry website.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+##  Features
+- Responsive UI crafted with **Tailwind CSS**
+- Smooth, engaging **GSAP animations** for dynamic transitions
+- Component‑based architecture using **React**
+- Focus on performance and clean code structure
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
+- Node.js (v16+ recommended)
+- npm package manager
+- tailwindcss 3+
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sr0-byte/zentry-website-clone.git
+   ```
+2. Navigate into the project folder:
+   ```bash
+   cd zentry-website-clone
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+   or
+   ```bash
+   yarn install
+   ```
 
+### Development
+Run the development server:
+```bash
+npm run dev
+```
+Open `http://localhost:5173` to view it in your browser.
+
+### Build
+To create a production build:
+```bash
+npm run build
+```
+
+---
+
+## 📂 Project Structure
+```
+zentry-website-clone/
+├── public/          # Static assets
+├── src/             # React components & pages
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── components/
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
+```
+
+---
+
+##  Purpose
+This project is a **practice clone** to explore advanced UI/UX techniques, animation workflows, and modern web development best practices.
+
+---
+
+##  credits
+ `https://github.com/adrianhajdin/award-winning-website`
+  JavaScript Mastery
+---
