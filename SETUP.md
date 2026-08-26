@@ -1,3 +1,4 @@
+#setup
 ## install vite
 ```bash
 npm install vite@latest ./
@@ -24,6 +25,7 @@ Shortcuts
   press c + enter to clear console
   press q + enter to quit
 ```
+
 # create essential files   
 ### Paste the following inside your postcss.config.js  
 ```text
@@ -67,8 +69,10 @@ export default {
 # Configure Tailwind CSS for Project
 ### use the content inside `tailwind.config.js`
 
+
 # Use React Icons
 #### use ready made icons component: `npm install react-icons --save `
+
 
 # Use GSAP for Animation
 #### `npm install @gsap/react gsap` to install gsap library
@@ -77,5 +81,14 @@ export default {
 
     },{dependencies:[statevar],revertOnUpdate:true})// reverse to start 
 ```
+
 # Making own Clip-Path
 #### use site CSS_CLIP_PATH `bennettfeely.com/clippy/`
+
+
+# React-use Library 
+#### for finding user mouse positions
+ `npm i react-use` to download the library
+ ``` js
+ import { useWindowScroll } from 'react-use' 
+ ```;

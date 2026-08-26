@@ -94,7 +94,7 @@ const Hero=()=>{
                                 src={getVideoSource((currentIndex%totalVideos)+1)}
                                 loop
                                 muted
-                                className="size-64 origin-center scale-150 object-cover object-center pointer-events-none"
+                                className="size-64 origin-center scale-150 object-cover rounded-lg object-center pointer-events-none"
                                 onLoadedData={handleLoadedVideo}
                             />
                         </div>
