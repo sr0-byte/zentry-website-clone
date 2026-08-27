@@ -33,10 +33,7 @@ A modern front‑end project built with **React**, **Tailwind CSS**, and **GSAP 
    ```bash
    npm install
    ```
-   or
-   ```bash
-   yarn install
-   ```
+   
 
 ### Development
 Run the development server:
