@@ -8,6 +8,7 @@ npm install vite@latest ./
 ```bash
 npm install
 npm run dev
+npm run dev -- --host `for host using wifi`
 ```
 
 ## Install Tailwind
