@@ -74,7 +74,7 @@ const BentoCard=({src,title,description})=>{
 
 const Features = () => {
   return (
-    <section className='bg-black pb-52'>
+    <section id='vault' className='bg-black pb-52'>
         <div className='mx-auto container px-3 md:px-10'> {/* 1rem = 16px*/}
             <div className='px-5 py-32'>
                 <p className='font-circular-web text-lg text-blue-50'>
@@ -93,7 +93,7 @@ const Features = () => {
                                     description="A cross-platform metagame app, turning your activities acrros
                                                  web2 and web3 games into a rewarding adventure"/>
             </BentoTilt>
-            <div className="grid h-[135vh] grid-cols-2 grid-rows-3 gap-7">
+            <div id="nexus" className="grid h-[135vh] grid-cols-2 grid-rows-3 gap-7">
                 <BentoTilt className="bento-tilt_1 row-span-1 md:col-span-1 md:row-span-2"> {/* rowSpan-2 = merge 2 cells vertically. colSpan-1= merge 1 cells horizontally. */}
                     <BentoCard
                         src="/videos/feature-2.mp4"
@@ -101,7 +101,7 @@ const Features = () => {
                         description="An anime and gaming-inspired NFT collection - the IP primed for expansion."
                     />
                 </BentoTilt>
-                <BentoTilt className="bento-tilt_1 row-span-1 ms-32 md:col-span-1 md:ms-0"> {/* ms-32 add margin on left ,me-32 add margin on right*/}
+                <BentoTilt  className="bento-tilt_1 row-span-1 ms-32 md:col-span-1 md:ms-0"> {/* ms-32 add margin on left ,me-32 add margin on right*/}
                     <BentoCard
                         src="/videos/feature-3.mp4"
                         title={<>N<b>e</b>xus</>}

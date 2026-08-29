@@ -9,7 +9,7 @@ const About = () => {
         const clipAnimation=gsap.timeline({
             scrollTrigger:{
                 trigger:'#clip',
-                start:'center center', //target viewport
+                start:'top top ', //target viewport
                 end:'+=800 center', // The animation continues for 800px of scrolling after the start point, ending when that distance is reached.
                 scrub:0.5,//0.5s smoothing
                 pin:true, //Keeps #clip fixed in place
@@ -26,8 +26,8 @@ const About = () => {
     <div id="about" className='min-h-screen w-screen '>
         <div className='relative mb-8 mt-36 flex flex-col items-center'>
             <h2 className='font-general text-sm uppercase md:text-[10px]'> Welcome To Saroxz</h2>
-            <AnimatedTitle title="Disc<b>o</b>ver The World's <br /> L<b>a</b>rgest Shared Adventure
-        </div>" containerClass="m-5 !text-black text-center"/>
+            <AnimatedTitle title="Disc<b>o</b>ver The World's <br /> L<b>a</b>rgest Shared Adventure" 
+            containerClass="m-5 !text-black text-center"/>
             <div className="about-subtext">
                 <p>The Game of Games begins-your life, now an epic MMORPG</p>
                 <p>Saroxz unites every player from countless games and platforms</p>

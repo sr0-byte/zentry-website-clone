@@ -71,8 +71,18 @@ const Hero=()=>{
             }
         })
     })
+    const WatchTrailer=(url)=>{
+        try {
+            if (!url.startsWith("http")) throw new Error("Invalid URL");
+            window.open(url, "_blank", "noopener,noreferrer");
+        } 
+        catch (err) {
+            console.error("Navigation error:", err.message);
+            alert("Could not open the site.");
+        }
+    }
     return(
-        <div className="relative h-dvh w-screen overflow-x-hidden">
+        <div id="hero" className="relative h-dvh w-screen overflow-x-hidden">
             {isLoading && (
                 <div className="flex-center absolute overflow-hidden z-[100] h-dvh w-screen bg-violet-50">
                     <div className="three-body">
@@ -94,7 +104,7 @@ const Hero=()=>{
                                 src={getVideoSource((currentIndex%totalVideos)+1)}
                                 loop
                                 muted
-                                className="size-64 origin-center scale-150 object-cover rounded-lg object-center pointer-events-none"
+                                className="size-64 origin-center scale-150 object-cover rounded-lg object-center pointer-events-none "
                                 onLoadedData={handleLoadedVideo}
                             />
                         </div>
@@ -122,13 +132,15 @@ const Hero=()=>{
                 <h1 className="special-font hero-heading absolute bottom-5 right-5 z-40 text-blue-75">
                     G<b>a</b>ming
                 </h1>
-                <div className="absolute left-0 top-0 z-40 size-full">
-                    <div className="mt-24 px-5 sm:px-10">
+                <div className="absolute left-0 top-0 z-40 size-full ">
+                    <div className="mt-16 px-5 sm:px-10 sm:mt-24">
                         <h1 className="special-font hero-heading text-blue-100">
                             redifi<b>n</b>e
                         </h1>
-                        <p className="mb-5 max-w-64 font-robert-regular text-blue-100">Enter the Metagame Layer<br/>Unleash the Play Economy</p>
-                        <Button id="watch-trailer" title="Watch Trailer" leftIcon={<TiLocationArrow />} containerClass="!bg-yellow-300 flex-center gap-1"/>{/* props */}
+                        <p className="mb-2 sm:mb-5 max-w-64 font-robert-regular leading-5 sm:leading-none text-blue-100">Enter the Metagame Layer<br/>Unleash the Play Economy</p>
+                        <Button id="watch-trailer" title="Watch Trailer" leftIcon={<TiLocationArrow />}
+                                 containerClass="!bg-yellow-300 hover:!bg-blue-50 flex-center gap-1 "
+                                 onClick={()=>{WatchTrailer("https://youtu.be/x1_-btXPWpc?si=vz1bD2HdAv7Flinf")}}/>{/* props */}
                     </div>
                 </div>
             </div>

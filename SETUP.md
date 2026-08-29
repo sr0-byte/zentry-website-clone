@@ -92,4 +92,43 @@ export default {
  `npm i react-use` to download the library
  ``` js
  import { useWindowScroll } from 'react-use' 
- ```;
+ ```
+
+ # react-Routing
+
+
+## 🔍 What React Router Is
+React Router is a **routing library for React** that lets  build **single‑page applications (SPAs)** with multiple “pages.”
+
+- In a normal website, clicking a link reloads the whole page.
+- In a React app, React Router intercepts navigation and swaps components **without reloading**.
+- This makes the app feel faster and smoother.
+
+## install react-Route : version- **react-router-dom@7.18.3**
+```bash
+    npm install react-router-dom
+```
+
+## App Structure
+```js
+
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Story from "./pages/Story";
+import Contact from "./pages/Contact";
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />          {/* Default route */}
+        <Route path="/story" element={<Story />} />    {/* Story page */}
+        <Route path="/contact" element={<Contact />} />{/* Contact page */}
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;
+```
+*** for this site Routing not needed***

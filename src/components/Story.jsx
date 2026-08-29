@@ -4,7 +4,11 @@ import { useRef } from 'react';
 import gsap from 'gsap/all';
 import RoundedCorners from './RoundedCorners';
 import Button from './Button';
+import {useNavigate } from 'react-router-dom';
+import { TiLocationArrow } from 'react-icons/ti';
+
 const Story = () => {
+    const navigate=useNavigate();
     const frameRef=useRef(null);
     const handleMouseLeave=()=>{
         const element=frameRef.current;
@@ -49,36 +53,50 @@ const Story = () => {
                 <div className="story-img-container ">
                     <div className="story-img-mask">
                         <div className="story-img-content ">
-                            <img    src="/img/entrance.webp" 
-                                    alt="entrance"
-                                    ref={frameRef}
-                                    onMouseMove={handleMouseMove} 
-                                    onMouseLeave={handleMouseLeave}
-                                    onMouseEnter={handleMouseLeave}
-                                    onMouseUp={handleMouseLeave}
-                                    className=' object-contain'/>
+                            <img
+                                src="/img/entrance.webp" 
+                                alt="entrance"
+                                ref={frameRef}
+                                onMouseMove={handleMouseMove} 
+                                onMouseLeave={handleMouseLeave}
+                                onMouseEnter={handleMouseLeave}
+                                onMouseUp={handleMouseLeave}
+                                className='size-full object-cover object-center'
+                            />
                         </div>
                     </div>
                     <RoundedCorners />
                 </div>
+            <div className="absolute inset-x-0 bottom-4 z-20 flex w-full justify-center px-4 md:bottom-10 md:justify-end md:pr-16 lg:pr-24">
+                <div className="flex h-full w-fit flex-col items-center md:items-start">
+                    <p className="mt-3 max-w-xs text-center font-circular-web text-violet-50 sm:max-w-sm md:max-w-md md:text-start">
+                        Where realms converge, lies Zentry and the boundless pillar.
+                        Discover its secrets and shape your fate amidst infinite
+                        opportunities.
+                    </p>
+                    <Button
+                        id="realm-btn"
+                        title="discover prologue"
+                        leftIcon={<TiLocationArrow className='self-start'/>}
+                        containerClass="mt-5 flex gap-2"
+                        onClick={()=>navigate('/prologue')}
+                    />
+                </div>
             </div>
-             <div className="-mt-[27rem] flex w-full justify-center md:-mt-80 md:me-44 md:justify-end bg-black px-4">
-                    <div className="flex h-full w-fit flex-col items-center md:items-start">
-                        <p className="mt-3 max-w-sm text-center font-circular-web text-violet-50 md:text-start">
-                            Where realms converge, lies Zentry and the boundless pillar.
-                            Discover its secrets and shape your fate amidst infinite
-                            opportunities.
-                        </p>
-                        <Button
-                          id="realm-btn"
-                          title="discover prologue"
-                          containerClass="mt-5"
-                        />
-                    </div>
-                    </div> 
+            </div>
         </div>
     </section>
   )
 }
 
 export default Story
+
+/**
+| Prefix | Min Width | CSS Media Query | Typical Use |
+| --- | --- | --- | --- |
+| **sm** | 640px | ``@media ``(min-width: ``640px)`` | Small tablets, large phones |
+| **md** | 768px | ``@media ``(min-width: ``768px)`` | Tablets, small laptops |
+| **lg** | 1024px | ``@media ``(min-width: ``1024px)`` | Laptops, desktops |
+| **xl** | 1280px | ``@media ``(min-width: ``1280px)`` | Large desktops |
+| **2xl** | 1536px | ``@media ``(min-width: ``1536px)`` | Very large monitors |
+ */

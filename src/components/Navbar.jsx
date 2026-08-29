@@ -1,16 +1,46 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Button from './Button';
 import { TiLocationArrow } from 'react-icons/ti';
-import { useWindowScroll } from 'react-use';
+import { useLocation, useWindowScroll } from 'react-use';
 import gsap from 'gsap/all';
+import { useNavigate  } from 'react-router-dom';
 const Navbar = () => {
-    const navItems=['Nexus','Vault','Prologue','About','Contact'];
+    const navItems=[
+        {title:'Nexus',id:'nexus'},
+        {title:'Vault',id:'vault'},
+        {title:'Prologue',id:'story'},
+        {title:'About',id:'about'},
+        {title:'Contact',id:'contact'},
+    ];
     const navContainerRef=useRef(null);
     const audioElementRef=useRef(null);
     const [isAudioPlaying,setAudioPlaying]=useState(false);
     const [isIndicatorActive,setIndicatorActive]=useState(false);
     const [previousScrollY,setPreviousScrollY]=useState(0);
     const [isNavVisible,setNavVisible]=useState(true);
+   
+    const navigate=useNavigate();
+    const location=useLocation();
+    const Goto= (id) => {
+        if(location.pathname !=='/'){
+            navigate('/');
+            setTimeout(()=>{
+                const section=document.getElementById(id);
+                if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                } else {
+                    console.warn(`No section found with id="${id}"`);
+                }
+            },100);
+        }else{
+            const section=document.getElementById(id);
+                if(section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                } else {
+                    console.warn(`No section found with id="${id}"`);
+                }
+            }
+    };
 
     const {y:currentScrollY}=useWindowScroll();//hook and destructures the y value (vertical scroll) and renames it to currentScrollY.
 
@@ -57,17 +87,18 @@ const Navbar = () => {
         className="fixed inset-0 top-4 z-50 h-16 border-none transition-all duration-700 sm:inset-x-6">
             <header className="absolute top-1/2 w-full -translate-y-1/2">
                 <nav className="flex items-center justify-between p-4">
-                    <div className='flex items-center gap-7'>
-                        <img src="/img/logo.png" alt="logo" className='w-10' />
+                    <div onClick={()=>{Goto("hero")}} className='flex items-center gap-7'>
+                        <img src="/img/logo.png" alt="logo" className='w-10 cursor-pointer' />
                         <Button id="product-button" title="Products"
-                                containerClass="bg-blue-50 sm:flex hidden items-center justify-center gap-1" rightIcon={<TiLocationArrow/>}/>
+                                containerClass="bg-blue-50 sm:flex hidden items-center justify-center gap-1" rightIcon={<TiLocationArrow/>}
+                                onClick={()=>{Goto("vault")}}/>
                         
                     </div>
                     <div className="flex h-full items-center">
                         <div className='hidden md:block'>
                             {
                                 navItems.map((item,i)=>(
-                                    <a key={i} className='nav-hover-btn'>{item}</a>
+                                    <button key={i} onClick={()=>Goto(item.id)} className='nav-hover-btn'>{item.title}</button>
                                 ))
                             }
                         </div>
@@ -79,7 +110,6 @@ const Navbar = () => {
                                     <div key={bar} className={`indicator-line ${isIndicatorActive ? "active" : " "}`} 
                                          style={{animationDelay:`${0.1*bar}s`}}
                                     />
-
                                 ))
                             }
                         </button>
