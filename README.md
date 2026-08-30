@@ -69,8 +69,11 @@ zentry-website-clone/
 This project is a **practice clone** to explore advanced UI/UX techniques, animation workflows, and modern web development best practices.
 
 ---
+## Demo Video
+<video src="public/videos/demo.mp4" controls width="600"></video>
 
 ##  credits
  `https://github.com/adrianhajdin/award-winning-website`
   JavaScript Mastery
 ---
+
